@@ -1,0 +1,301 @@
+PART  1:-
+
+TABLE 1:
+create table department_128
+   (
+       dept_id varchar2(5) primary key,
+      dept_name varchar2(40) not null
+  );
+insert into departments_128
+    values('sos','School of Science');
+
+ insert into department_128
+    values('soa','School of Arts');
+
+ insert into department_128
+   values('sob','School of Business');
+
+insert into department_128
+    (dept_id) values('abc');/error
+);
+
+SQL> desc department_128;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ DEPT_ID                                   NOT NULL VARCHAR2(5)
+ DEPT_NAME                                 NOT NULL VARCHAR2(40)
+
+SQL> select*from department_128;
+
+DEPT_ DEPT_NAME
+----- ----------------------------------------
+sos   School of Science
+soa   School of Arts
+sob   School of Business
+sss   School of Social Science
+
+
+TABLE 2:
+
+create table program_128
+   (
+       program_id varchar2(5) primary key,
+      program_name varchar2(40) not null,
+     dept_id varchar2(5),
+    constraint progrem_128_fk foreign key(dept_id) references department_s_128(dept_id)
+ );
+
+insert into program_128
+     values('cse','Computer Science and Engineering','sos');
+insert into program_128
+    values('it','Information technology','sos');
+insert into program_128
+    values('bba','Bachelor of Business Administration','sob'
+insert into program_128
+    values('mba','Masters of Business Administration','sob');
+insert into program_128
+    values('eng','B.A in English','soa');
+SQL> desc program_128;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ PROGRAM_ID                                NOT NULL VARCHAR2(5)
+ PROGRAM_NAME                              NOT NULL VARCHAR2(40)
+ DEPT_ID                                            VARCHAR2(5)
+
+SQL> select*from program_128;
+
+PROGR PROGRAM_NAME                             DEPT_
+----- ---------------------------------------- -----
+cse   Computer Science and Engineering         sos
+it    Information technology                   sos
+bba   Bachelor of Business Administration      sob
+mba   Masters of Business Administration       sob
+eng   B.A in English                           soa
+ss    BSS Social Science                       sss
+
+PART 3:-
+
+
+TABLE 3:
+
+create table course_128
+(
+   code varchar2(5) primary key,
+    title varchar2(40) not null,
+    program_id varchar2(5),
+   constraint course_128_priod_fk foreign key(program_id) references program_128(program_id)
+);
+
+SQL> alter table course_128
+  2  modify code varchar2(10);
+
+
+insert into course_128;
+    values('CSE 1011','C Programming Language','cse');
+
+insert into course_128;
+    values('CSE 1012','C Programming Language Lab','cse');
+
+insert into course_128;
+    values('CSE 1013','Java Programming Language','cse');
+
+insert into course_128;
+    values('CSE 1014','Java Programming Language Lab','cse');
+
+insert into course_128;
+    values('ENG 2011','English','eng');
+
+insert into course_128;
+    values('BBA 1011','Organizational Behavior','bba');
+
+SQL> desc course_128;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CODE                                      NOT NULL VARCHAR2(10)
+ TITLE                                     NOT NULL VARCHAR2(40)
+ PROGRAM_ID                                         VARCHAR2(5)
+
+
+SQL> select*from course_128;
+
+CODE       TITLE                                    PROGR
+---------- ---------------------------------------- -----
+CSE 1011   C Programming Language                   cse
+CSE 1012   C Programming Language Lab               cse
+CSE 1013   Java Programming Language                cse
+CSE 1014   Java Programming Language Lab            cse
+CSE 2011   Website Design                           it
+ENG 1101   English                                  eng
+BBA 1011   Onganizational Behavior                  bba
+
+TABLE 4:
+
+create table teacher_128
+(
+    teacher_id varchar2(5) primary key,
+    name varchar2(30) not null,
+    dept_id varchar2(5),
+    constraint teacher_128_fk foreign key(dept_id) references department_   
+     128(dept_id)
+);
+
+insert into teacher_128;
+    values('AA','Ahsan Arif','sos');
+insert into teacher_128;
+    values('MR','Mr. Rafique','sos');
+insert into teacher_128;
+    values('MT','Miss Tanha','soa');
+insert into teacher_128;
+    values('MN','Mr. Nahid','sob');
+insert into teacher_128;
+    values('MAB','Md. Abdullah','sss');
+
+
+SQL> desc teacher_128;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ TEACHER_ID                                NOT NULL VARCHAR2(5)
+ NAME                                      NOT NULL VARCHAR2(30)
+ DEPT_ID                                            VARCHAR2(5)
+
+SQL> select*from teacher_128;
+
+TEACH NAME                           DEPT_
+----- ------------------------------ -----
+AA    Ahsan Arif                     sos
+MR    Mr.Rafique                     sos
+MT    Miss Tanha                     soa
+MN    Mr. Nahid                      sob
+MAB   Md. Abdullah                   sss
+
+TABLE 5:
+create table student_s_128 
+(
+    student_id number(10) primary key,
+    name varchar2(30) not null,
+    program_id varchar2(5),
+    date_of_birth date,
+    cell_no varchar2(12),
+    constraint student_pro_fk foreign key(program_id) references      
+    program_128(program_id),
+   constraint student_cel_uq unique(cell_no)
+);
+
+insert into student_s_128;
+    values(241010128,'Suchi','cse','03-may-05',01952678);
+insert into student_s_128;
+    values(241010126,'Shifa','cse','07-jan-05',01892345);
+insert into student_s_128;
+    values(241010142,'Rimi','it','09-feb-05',01689234);
+insert into student_s_128;
+    values(241101010147,'Tanha','eng','15-sep-05',0138976);
+insert into student_s_128;
+    values(241010110,'Tasnin','bba','25-sep-05',01456782);
+
+
+SQL> desc student_s_128;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ STUDENT_ID                                NOT NULL NUMBER(10)
+ NAME                                      NOT NULL VARCHAR2(30)
+ PROGRAM_ID                                         VARCHAR2(5)
+ DATE_OF_BIRTH                                      DATE
+ CELL_NO                                            VARCHAR2(12)
+
+SQL> select*from student_s_128;
+
+STUDENT_ID NAME                           PROGR DATE_OF_B CELL_NO
+---------- ------------------------------ ----- --------- ------------
+ 241010128 Suchi                          cse   03-MAY-05 01952678
+ 241010126 Shifa                          cse   07-JAN-05 01892345
+ 241010142 Rimi                           it    19-FEB-05 01689234
+ 241010047 Tanha                          eng   15-SEP-05 0138976
+  24101010 Tasnin                         bba   25-APR-05 01456782
+
+);
+TABLE 6:
+create table attendence_128
+(
+    student_id number(10),
+    code varchar2(5),
+    teacher_id varchar2(5),
+    date_of_attendence date,
+    semester varchar2(15),
+    present number(1) default 0,
+    constraint atten_128_student_fk foreign key(student_id) references student_s_128(student_id),
+   constraint atten_128_code_fk foreign key(code) references course_128(code),
+   constraint atten_128_teacher_fk foreign key(teacher_id) references teacher_128(teacher_id)
+);
+
+ alter table attendence_128
+  modify code varchar2(10);
+
+insert into attendence_128
+ values(241010128,'CSE 1011','AA','03-may-2005','Spring-24',1);
+
+insert into attendence_128
+ values(241010128,'CSE 1011','AA','01-may-2005','Spring-24',1);
+
+insert into attendence_128
+    values(241010126,'CSE 1011','AA','01-jan-2005','Spring-24',1);
+
+insert into attendence_128
+    values(241010142,'CSE 1011','AA','03-jan-2005','Spring-24',1);
+
+ insert into attendence_128
+     values(241010047,'CSE 1011','AA','04-jan-2005','Spring-24',0);
+
+insert into attendence_128
+    values(24101010,'CSE 1011','AA','05-jan-2005','Spring-24',0);
+
+insert into attendence_128
+    values(24101010,'CSE 1011','AA','06-jan-2005','Spring-24',1);
+
+SQL> select*from attendence_128;
+
+STUDENT_ID CODE       TEACH DATE_OF_A SEMESTER           PRESENT
+---------- ---------- ----- --------- --------------- ----------
+ 241010128 CSE 1011   AA    03-MAY-05 Spring-24                1
+ 241010128 CSE 1011   AA    01-MAY-05 Spring-24                1
+ 241010126 CSE 1011   AA    01-JAN-05 Spring-24                1
+ 241010142 CSE 1011   AA    03-JAN-05 Spring-24                1
+ 241010047 CSE 1011   AA    04-JAN-05 Spring-24                0
+  24101010 CSE 1011   AA    05-JAN-05 Spring-24                0
+  24101010 CSE 1011   AA    06-JAN-05 Spring-24                1
+
+Table 7:
+
+Registration:
+
+ create table registration
+  2  (
+  3  username varchar2(15) primary key,
+  4  password varchar2(10) not null,
+  5  name varchar2(30) not null,
+  6  deptid varchar2(10),
+  7   constraint var_regis_dept foreign key(deptid) references department(dept_id)
+  8  );
+Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ USERNAME                                  NOT NULL VARCHAR2(15)
+ PASSWORD                                  NOT NULL VARCHAR2(10)
+ NAME                                      NOT NULL VARCHAR2(30)
+ DEPTID                                             VARCHAR2(10)
+
+ insert into registration
+    values('admin','admin',AhsanArif','sos');
+
+ insert into registration
+    values('admin','admin','AhsanArif','sos');
+
+ insert into registration
+    values('abc','abc01','Ahsan','sos');
+
+USERNAME        PASSWORD   NAME                           DEPTID
+--------------- ---------- ------------------------------ ----------
+admin           admin      AhsanArif                      sos
+abc             abc01      Ahsan                          sos
+
+
+      
+            
