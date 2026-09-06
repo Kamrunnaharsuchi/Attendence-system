@@ -1,0 +1,1 @@
+Worked on an Attendance Management System designed to simplify and organize student attendance management. The system enables efficient attendance recording, student information management, attendance tracking, and monitoring of attendance records, providing a structured way to maintain and manage student attendance data.
